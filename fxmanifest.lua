@@ -1,4 +1,5 @@
 fx_version 'cerulean'
+name 'kora_scoreboard'
 game 'gta5'
 lua54 'yes'
 author 'Kora'
