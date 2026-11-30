@@ -1,6 +1,6 @@
 # kora_scoreboard agent guide
 
-`kora_scoreboard` is a Kora scoreboard resource: a `kora_lib` NUI app showing online players, on-duty police and the readiness of police-gated activities, plus optional nearby player ID labels. Layout: `fxmanifest.lua`, `shared/config.lua` (config registered via `Kora.config`), `client/client.lua` (app, key mapping, ID drawing), `server/server.lua` (data callback and busy-state relay), `fft_hooks.lua` (optional dev hooks), `test/` (offline Lua check) and `tests/` (kora_qa feature files).
+`kora_scoreboard` is a Kora scoreboard resource: a `kora_lib` NUI app showing online players, on-duty police and the readiness of police-gated activities, plus optional nearby player ID labels. Layout: `fxmanifest.lua`, `shared/config.lua` (config registered via `Kora.config`), `client/client.lua` (app, key mapping, ID drawing), `server/server.lua` (data callback and busy-state relay), `fft_hooks.lua` (optional dev hooks), `.workspace/test/` (offline Lua check) and `tests/` (kora_qa feature files).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 
