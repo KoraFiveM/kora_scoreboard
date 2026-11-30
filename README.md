@@ -7,22 +7,54 @@
 > **Help shape Kora:** try it out, share feedback, report bugs through this
 > repository’s Issues, and contribute improvements through pull requests.
 
-# qb-scoreboard
-Scoreboard for QB-Core
+# kora_scoreboard
 
-Server owners can change display and police-count settings through `/config`.
-The default key is an Advanced setting; existing players retain their personal
-FiveM key binding. Display capacity changes the scoreboard, not the server's
-connection limit. Activity thresholds describe availability; the activity
-resource remains responsible for enforcing its own requirements.
+Server scoreboard and police-gated activity status for the Kora framework, built on the kora_lib AppShell.
 
-Busy/cooldown status is runtime state. Trusted server scripts can use
-`TriggerEvent('qb-scoreboard:server:SetActivityBusy', activityId, true)` and
-send `false` when it ends. Clients cannot set this state on the server.
+## Features
+
+- Player list scoreboard toggled with a key (default `HOME`) or the `/scoreboard` command
+- Police-count gating shown per activity (robberies etc.)
+- Server owners adjust display and police-count settings through `/config`; the key is an Advanced setting and existing players keep their personal FiveM key binding
+- Display capacity changes the scoreboard, not the server connection limit
+
+## Requirements
+
+- `kora_lib`, `kora_core`
+
+## Installation
+
+The normal install path is the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), which installs this resource and orders it correctly. To install manually, copy this folder into `resources` and start it after its dependencies:
+
+```cfg
+ensure kora_lib
+ensure kora_core
+ensure kora_scoreboard
+```
+
+## Configuration
+
+Settings live in `shared/config.lua` (`Config.Toggle`, `Config.OpenKey`, `Config.ShowIDforALL`, `Config.MaxPlayers`, `Config.IllegalActions`) and are editable in-game via `/config`. Debug output is off by default.
+
+## Activity busy state
+
+Busy/cooldown status is runtime state. Trusted server scripts can mark an activity busy with `TriggerEvent('qb-scoreboard:server:SetActivityBusy', activityId, true)` and send `false` when it ends; clients cannot set this state. Activity thresholds describe availability only; the activity resource enforces its own requirements.
 
 Run `bash test/run.sh` for the configuration and interaction smoke checks.
 
-# License
+## Compatibility
+
+The busy-state events keep their legacy `qb-scoreboard:*` names, so scripts written for the QBCore scoreboard work unchanged.
+
+Full documentation: see [docs/](docs/index.md).
+
+## Credits
+
+Originally derived from the QBCore Framework resource of the same purpose (copyright Joshua Eger and QBCore contributors, GPL-3.0); rewritten for the Kora framework.
+
+## Licence
+
+GPL-3.0, see [LICENSE](LICENSE).
 
     QBCore Framework
     Copyright (C) 2021 Joshua Eger
@@ -39,15 +71,3 @@ Run `bash test/run.sh` for the configuration and interaction smoke checks.
 
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>
-
-Full documentation: see [docs/](docs/index.md).
-
-## Install
-
-1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
-2. Make sure its dependencies start first: `kora_lib`, `kora_core`.
-3. Add `ensure kora_scoreboard` to your `server.cfg`.
-
-## Configuration
-
-Settings live in `shared/config.lua`. Debug output is off by default.
