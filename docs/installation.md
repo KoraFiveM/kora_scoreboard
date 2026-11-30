@@ -57,7 +57,7 @@ Call `qb-scoreboard:server:SetActivityBusy` from the server side of your robbery
 
 ## Tests
 
-- `bash test/run.sh` runs `lua test/settings.lua`, an offline configuration check.
+- `bash .workspace/test/run.sh` runs `lua .workspace/test/settings.lua`, an offline configuration check.
 - `tests/checklist-character-and-ui.feature` contains Gherkin scenarios for `kora_qa` (declared with `qa_feature` in the manifest): open key, `/scoreboard`, stats, activity table, cooldown status, nearby IDs and hold mode.
 
 ## Licence

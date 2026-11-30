@@ -40,7 +40,7 @@ Settings live in `shared/config.lua` (`Config.Toggle`, `Config.OpenKey`, `Config
 
 Busy/cooldown status is runtime state. Trusted server scripts can mark an activity busy with `TriggerEvent('qb-scoreboard:server:SetActivityBusy', activityId, true)` and send `false` when it ends; clients cannot set this state. Activity thresholds describe availability only; the activity resource enforces its own requirements.
 
-Run `bash test/run.sh` for the configuration and interaction smoke checks.
+Run `bash .workspace/test/run.sh` for the configuration and interaction smoke checks.
 
 ## Compatibility
 
