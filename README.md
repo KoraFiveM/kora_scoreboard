@@ -46,7 +46,7 @@ Run `bash .workspace/test/run.sh` for the configuration and interaction smoke ch
 
 The busy-state events keep their legacy `qb-scoreboard:*` names, so scripts written for the QBCore scoreboard work unchanged.
 
-Full documentation: see [docs/](docs/index.md).
+Full documentation: see [.workspace/docs/](.workspace/docs/index.md).
 
 ## Credits
 

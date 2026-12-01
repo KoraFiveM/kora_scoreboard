@@ -16,12 +16,14 @@ shared_script {
 files {
     'locales/*.lua',
 }
-client_script 'client/**.lua'
--- Optional FFT hooks: returns immediately unless fft_kora_hooks is true.
-client_script 'fft_hooks.lua'
+-- Listed explicitly (not 'client/**.lua') so the optional FFT hooks load once, last.
+-- They return immediately unless fft_kora_hooks is true.
+client_scripts {
+    'client/client.lua',
+    'client/fft_hooks.lua'
+}
 server_script 'server/**.lua'
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-qa_feature 'tests/*.feature'
+qa_feature '.workspace/qa/*.feature'
 
-server_script 'kora_versioncheck.lua'

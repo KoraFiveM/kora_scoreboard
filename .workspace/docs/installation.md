@@ -38,7 +38,7 @@ client_script 'client/**.lua'
 server_script 'server/**.lua'
 ```
 
-Besides these, the real manifest also lists `client_script 'fft_hooks.lua'` (optional dev hooks, inert unless the convar `fft_kora_hooks` is `true`) and `qa_feature 'tests/*.feature'` (kora_qa scenarios). The optional FFT hooks do export `fftVersion` and `fftAction` when enabled; see [How to use](./how-to-use.md#optional-fft-hooks).
+Besides these, the real manifest also lists `client_script 'client/fft_hooks.lua'` (optional dev hooks, inert unless the convar `fft_kora_hooks` is `true`) and `qa_feature '.workspace/qa/*.feature'` (kora_qa scenarios). The optional FFT hooks do export `fftVersion` and `fftAction` when enabled; see [How to use](./how-to-use.md#optional-fft-hooks).
 
 ## Requirements
 

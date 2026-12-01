@@ -72,4 +72,4 @@ Options are registered with `Kora.config`, so owners can edit them in the Kora c
 
 ## Optional FFT hooks
 
-`fft_hooks.lua` is a development hook for the `fft` test runner. It does nothing unless the convar `fft_kora_hooks` is `true`. When enabled it exports `fftVersion` and `fftAction` (only callable by the `fft` resource with an authorised session) and offers a read-only `view` action that summarises the last data sent to the app. It does not alter scoreboard behaviour.
+`client/fft_hooks.lua` is a development hook for the `fft` test runner. It does nothing unless the convar `fft_kora_hooks` is `true`. When enabled it exports `fftVersion` and `fftAction` (only callable by the `fft` resource with an authorised session) and offers a read-only `view` action that summarises the last data sent to the app. It does not alter scoreboard behaviour.
