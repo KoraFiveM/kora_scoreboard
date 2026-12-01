@@ -38,7 +38,7 @@ client_script 'client/**.lua'
 server_script 'server/**.lua'
 ```
 
-Besides these, the real manifest also lists `client_script 'client/fft_hooks.lua'` (optional dev hooks, inert unless the convar `fft_kora_hooks` is `true`) and `qa_feature '.workspace/qa/*.feature'` (kora_qa scenarios). The optional FFT hooks do export `fftVersion` and `fftAction` when enabled; see [How to use](./how-to-use.md#optional-fft-hooks).
+Besides these, the real manifest also lists `client_script 'client/fft_hooks.lua'` (optional dev hooks, inert unless the convar `fft_kora_hooks` is `true`). The optional FFT hooks do export `fftVersion` and `fftAction` when enabled; see [How to use](./how-to-use.md#optional-fft-hooks).
 
 ## Requirements
 
@@ -58,7 +58,6 @@ Call `qb-scoreboard:server:SetActivityBusy` from the server side of your robbery
 ## Tests
 
 - `bash .workspace/test/run.sh` runs `lua .workspace/test/settings.lua`, an offline configuration check.
-- `tests/checklist-character-and-ui.feature` contains Gherkin scenarios for `kora_qa` (declared with `qa_feature` in the manifest): open key, `/scoreboard`, stats, activity table, cooldown status, nearby IDs and hold mode.
 
 ## Licence
 

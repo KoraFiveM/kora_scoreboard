@@ -24,6 +24,3 @@ client_scripts {
 }
 server_script 'server/**.lua'
 
--- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-qa_feature '.workspace/qa/*.feature'
-
