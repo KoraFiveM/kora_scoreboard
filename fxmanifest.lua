@@ -18,10 +18,10 @@ files {
 }
 client_script 'client/**.lua'
 -- Optional FFT hooks: returns immediately unless fft_kora_hooks is true.
-client_script 'fft_hooks.lua'
+client_script 'client/fft_hooks.lua'
 server_script 'server/**.lua'
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
 qa_feature '.workspace/qa/*.feature'
 
-server_script 'kora_versioncheck.lua'
+server_script 'server/kora_versioncheck.lua'
