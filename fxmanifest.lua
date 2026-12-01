@@ -22,6 +22,6 @@ client_script 'fft_hooks.lua'
 server_script 'server/**.lua'
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-qa_feature 'tests/*.feature'
+qa_feature '.workspace/qa/*.feature'
 
 server_script 'kora_versioncheck.lua'
