@@ -16,6 +16,8 @@ end)
 
 -- Activity state is owned by trusted server resources, never config or clients.
 AddEventHandler('qb-scoreboard:server:SetActivityBusy', function(activity, bool)
-    if type(activity) ~= 'string' or not Config.IllegalActions[activity] or type(bool) ~= 'boolean' then return end
+    if type(activity) ~= 'string' or not Config.IllegalActions[activity] or type(bool) ~= 'boolean' then
+        return
+    end
     TriggerClientEvent('qb-scoreboard:client:SetActivityBusy', -1, activity, bool)
 end)
