@@ -8,9 +8,8 @@ local opening = false
 local keyHeld = false
 local busyActivities = {}
 
-local scanInterval = 500  -- ms between nearby-player distance scans
-local renderInterval = 0  -- ms between draws while someone is nearby
-
+local scanInterval = 500 -- ms between nearby-player distance scans
+local renderInterval = 0 -- ms between draws while someone is nearby
 
 local function drawText3D(x, y, z, text)
     SetTextScale(0.35, 0.35)
@@ -77,7 +76,6 @@ local function startTracking()
     end)
 end
 
-
 local function policeStatus(id, activity)
     if busyActivities[id] then
         return { value = Kora.lang('on_cooldown'), tone = 'warning', badge = true }
@@ -97,39 +95,47 @@ local function buildActivityRows()
             status = policeStatus(id, activity),
         }
     end
-    table.sort(rows, function(a, b) return a.activity < b.activity end)
+    table.sort(rows, function(a, b)
+        return a.activity < b.activity
+    end)
     return rows
 end
 
 local function buildNavigation()
-    return { {
-        id = 'overview',
-        label = Kora.lang('overview'),
-        icon = 'Users',
-        content = {
-            title = Kora.lang('server_status'),
-            blocks = {
-                {
-                    type = 'stats',
-                    items = {
-                        { label = Kora.lang('players_online'), value = ('%d / %d'):format(lastTotalPlayers, Config.MaxPlayers), icon = 'Users' },
-                        { label = Kora.lang('police_on_duty'), value = lastPoliceCount, icon = 'Shield' },
+    return {
+        {
+            id = 'overview',
+            label = Kora.lang('overview'),
+            icon = 'Users',
+            content = {
+                title = Kora.lang('server_status'),
+                blocks = {
+                    {
+                        type = 'stats',
+                        items = {
+                            {
+                                label = Kora.lang('players_online'),
+                                value = ('%d / %d'):format(lastTotalPlayers, Config.MaxPlayers),
+                                icon = 'Users',
+                            },
+                            { label = Kora.lang('police_on_duty'), value = lastPoliceCount, icon = 'Shield' },
+                        },
                     },
-                },
-                {
-                    type = 'table',
-                    title = Kora.lang('police_gated_activities'),
-                    columns = {
-                        { key = 'activity', label = Kora.lang('activity') },
-                        { key = 'required', label = Kora.lang('required_police'), align = 'center' },
-                        { key = 'status', label = Kora.lang('status'), align = 'center' },
+                    {
+                        type = 'table',
+                        title = Kora.lang('police_gated_activities'),
+                        columns = {
+                            { key = 'activity', label = Kora.lang('activity') },
+                            { key = 'required', label = Kora.lang('required_police'), align = 'center' },
+                            { key = 'status', label = Kora.lang('status'), align = 'center' },
+                        },
+                        rows = buildActivityRows(),
+                        empty = Kora.lang('no_activities'),
                     },
-                    rows = buildActivityRows(),
-                    empty = Kora.lang('no_activities'),
                 },
             },
         },
-    } }
+    }
 end
 
 Kora.nui.registerApp({
@@ -146,21 +152,26 @@ Kora.nui.registerApp({
     navigation = buildNavigation(),
 })
 
-
 RegisterNetEvent('qb-scoreboard:client:SetActivityBusy', function(activity, busy)
-    if not Config.IllegalActions[activity] then return end
+    if not Config.IllegalActions[activity] then
+        return
+    end
     busyActivities[activity] = busy == true
     Kora.nui.updateApp(APP_ID, { navigation = buildNavigation() })
 end)
 
-
 local function openScoreboard(fromKey)
-    if opening or Kora.nui.isAppOpen(APP_ID) then return end
+    if opening or Kora.nui.isAppOpen(APP_ID) then
+        return
+    end
     opening = true
 
     CreateThread(function()
         local totalPlayers, policeCount, playerList = Kora.callback.trigger('qb-scoreboard:server:GetScoreboardData')
-        if fromKey and not Config.Toggle and not keyHeld then opening = false return end
+        if fromKey and not Config.Toggle and not keyHeld then
+            opening = false
+            return
+        end
         playerOptin = playerList
         lastTotalPlayers = totalPlayers
         lastPoliceCount = policeCount
@@ -187,11 +198,17 @@ end
 RegisterCommand('scoreboard', toggleScoreboard, false)
 RegisterCommand('+scoreboard', function()
     keyHeld = true
-    if Config.Toggle then toggleScoreboard() else openScoreboard(true) end
+    if Config.Toggle then
+        toggleScoreboard()
+    else
+        openScoreboard(true)
+    end
 end, false)
 RegisterCommand('-scoreboard', function()
     keyHeld = false
-    if not Config.Toggle then Kora.nui.closeApp(APP_ID) end
+    if not Config.Toggle then
+        Kora.nui.closeApp(APP_ID)
+    end
 end, false)
 RegisterKeyMapping('+scoreboard', Kora.lang('open_scoreboard'), 'keyboard', Config.OpenKey)
 
